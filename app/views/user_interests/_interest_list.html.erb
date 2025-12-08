@@ -1,0 +1,23 @@
+<%# app/views/user_interests/_interest_list.html.erb %>
+<div class="interest-list">
+  <% user.interests.each do |interest| %>
+    <div class="interest-item" id="interest-<%= interest.id %>">
+      <span class="interest-name"><%= interest.name %></span>
+      <%= render partial: "user_interests/interest_button", locals: { interest: interest, user: user } %>
+    </div>
+  <% end %>
+
+  <h4>Wszystkie zainteresowania</h4>
+  <% @interests ||= Interest.all %>
+  <div class="all-interests">
+    <% @interests.each do |i| %>
+      <div class="all-interest-item">
+        <span><%= i.name %></span>
+        <% unless user.interests.include?(i) %>
+          <%= render partial: "user_interests/interest_button", locals: { interest: i, user: user } %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
