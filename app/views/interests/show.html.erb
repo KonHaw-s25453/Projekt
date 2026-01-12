@@ -1,2 +1,57 @@
-<h1>Interests#show</h1>
-<p>Find me in app/views/interests/show.html.erb</p>
+<div class="row">
+  <div class="col-md-8">
+    <h1><%= @interest.name %></h1>
+    <p><%= @interest.description %></p>
+    <h2>Użytkownicy zainteresowani:</h2>
+    <ul class="list-group">
+      <% @interest.users.each do |user| %>
+        <li class="list-group-item"><%= link_to user.name, user_path(user) %></li>
+      <% end %>
+    </ul>
+    <h2>Komentarze:</h2>
+    <% if user_signed_in? %>
+      <%= form_with model: [@interest, @comment], class: "mb-3" do |f| %>
+        <div class="form-group">
+          <%= f.label :body, "Dodaj komentarz" %>
+          <%= f.text_area :body, class: "form-control", rows: 3 %>
+        </div>
+        <%= f.submit "Dodaj", class: "btn btn-primary" %>
+      <% end %>
+    <% end %>
+    <div id="comments">
+      <% @comments.each do |comment| %>
+        <div class="card mb-2">
+          <div class="card-body">
+            <p class="card-text"><%= comment.body %></p>
+            <small class="text-muted">Przez <%= link_to comment.user.name, user_path(comment.user) %> <%= time_ago_in_words(comment.created_at) %> temu</small>
+            <% if comment.flagged? %>
+              <span class="badge badge-warning">Zgłoszony</span>
+            <% end %>
+            <% if current_user&.moderator? %>
+              <div class="mt-2">
+                <% unless comment.approved? %>
+                  <%= button_to "Zatwierdź", approve_interest_comment_path(@interest, comment), method: :post, class: "btn btn-sm btn-success" %>
+                  <%= button_to "Odrzuć", reject_interest_comment_path(@interest, comment), method: :post, class: "btn btn-sm btn-danger" %>
+                <% end %>
+                <% if comment.rejected? %>
+                  <span class="badge badge-danger">Odrzucony</span>
+                <% end %>
+              </div>
+            <% else %>
+              <% if current_user == comment.user %>
+                <%= button_to "Usuń komentarz", destroy_interest_comment_path(@interest, comment), method: :delete, class: "btn btn-sm btn-danger", data: { confirm: "Czy na pewno chcesz usunąć ten komentarz?" } %>
+              <% else %>
+                <%= button_to "Zgłoś", flag_interest_comment_path(@interest, comment), method: :post, class: "btn btn-sm btn-warning" %>
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <%= turbo_frame_tag "interest-#{@interest.id}-button" do %>
+      <%= render partial: "user_interests/interest_button", locals: { interest: @interest, user: current_user, frame_id: "interest-#{@interest.id}-button" } %>
+    <% end %>
+  </div>
+</div>

@@ -32,3 +32,13 @@ created_users[2].interests << created_interests[0] unless created_users[2].inter
 created_users[2].interests << created_interests[3] unless created_users[2].interests.exists?(created_interests[3].id)
 
 puts "Seeds: users=#{User.count}, interests=#{Interest.count}, user_interests=#{UserInterest.count}"
+
+# Create a moderator user
+moderator = User.find_or_create_by!(email: 'moderator@example.com') do |u|
+  u.name = 'Moderator'
+  u.password = 'password'
+  u.password_confirmation = 'password'
+  u.role = 'moderator'
+end
+
+puts "Moderator created: #{moderator.email}"

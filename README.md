@@ -1,24 +1,48 @@
-# README
+# InterestHub
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Aplikacja Rails do zarządzania zainteresowaniami użytkowników z relacją wiele-do-wielu.
 
-Things you may want to cover:
+## Wymagania
 
-* Ruby version
+- Ruby 3.4.6
+- Rails 8.1.0
+- SQLite3
 
-* System dependencies
+## Instalacja
 
-* Configuration
+1. Zainstaluj zależności:
+   ```
+   bundle install
+   ```
 
-* Database creation
+2. Przygotuj bazę danych:
+   ```
+   rails db:migrate
+   rails db:seed
+   ```
 
-* Database initialization
+3. Uruchom serwer:
+   ```
+   rails server
+   ```
 
-* How to run the test suite
+Aplikacja będzie dostępna pod http://localhost:3000.
 
-* Services (job queues, cache servers, search engines, etc.)
+## Funkcjonalności
 
-* Deployment instructions
+- Rejestracja i logowanie użytkowników (Devise)
+- Wyświetlanie listy zainteresowań
+- Szczegóły zainteresowań z listą użytkowników
+- Profil użytkownika z listą zainteresowań
+- Dodawanie/usuwanie zainteresowań (Turbo Frames)
 
-* ...
+## Testy
+
+Uruchom testy:
+```
+rails test
+```
+
+## Deployment
+
+Użyj Kamal dla deploymentu (już skonfigurowany w config/deploy.yml).

@@ -1,23 +1,25 @@
 <%# app/views/user_interests/_interest_list.html.erb %>
 <div class="interest-list">
-  <% user.interests.each do |interest| %>
-    <div class="interest-item" id="interest-<%= interest.id %>">
-      <span class="interest-name"><%= interest.name %></span>
-      <%= render partial: "user_interests/interest_button", locals: { interest: interest, user: user } %>
-    </div>
-  <% end %>
-
-  <h4>Wszystkie zainteresowania</h4>
-  <% @interests ||= Interest.all %>
-  <div class="all-interests">
-    <% @interests.each do |i| %>
-      <div class="all-interest-item">
-        <span><%= i.name %></span>
-        <% unless user.interests.include?(i) %>
-          <%= render partial: "user_interests/interest_button", locals: { interest: i, user: user } %>
-        <% end %>
-      </div>
+  <h3>Twoje zainteresowania</h3>
+  <ul class="list-group mb-3">
+    <% user.interests.each do |interest| %>
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <%= link_to interest.name, interest_path(interest), data: { turbo: false } %>
+        <%= render partial: "user_interests/interest_button", locals: { interest: interest, user: user, frame_id: frame_id } %>
+      </li>
     <% end %>
-  </div>
-</div>
+  </ul>
 
+  <h3>Dostępne zainteresowania</h3>
+  <% @interests ||= Interest.all %>
+  <ul class="list-group">
+    <% @interests.each do |i| %>
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <%= link_to i.name, interest_path(i), data: { turbo: false } %>
+        <% unless user.interests.include?(i) %>
+          <%= render partial: "user_interests/interest_button", locals: { interest: i, user: user, frame_id: frame_id } %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</div>

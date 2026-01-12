@@ -2,8 +2,16 @@
 
 one:
   name: MyString
-  email: MyString
+  email: one@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password') %>
 
 two:
   name: MyString
-  email: MyString
+  email: two@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password') %>
+
+moderator:
+  name: Moderator
+  email: moderator@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password') %>
+  role: moderator

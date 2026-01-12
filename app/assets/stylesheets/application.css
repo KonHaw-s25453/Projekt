@@ -8,3 +8,96 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+/* Custom color palette */
+:root {
+  --primary-color: #669999; /* Teal-like */
+  --secondary-color: #3333ff; /* Blue */
+  --accent-color: #ffd9b3; /* Light orange */
+  --success-color: #739900; /* Green */
+  --gradient-primary: linear-gradient(135deg, #669999, #3333ff);
+  --gradient-secondary: linear-gradient(135deg, #ffd9b3, #739900);
+}
+
+/* Rounded corners for all elements */
+* {
+  border-radius: 8px !important;
+}
+
+/* Navbar styling */
+.navbar {
+  background: var(--gradient-primary) !important;
+  border-radius: 0 !important;
+}
+
+.navbar-brand {
+  color: white !important;
+  font-weight: bold;
+}
+
+.navbar-nav .nav-link {
+  color: white !important;
+}
+
+/* Card styling */
+.card {
+  border: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background: var(--gradient-secondary);
+  color: #333;
+}
+
+.card-title a {
+  color: #333 !important;
+}
+
+/* Button styling */
+.btn-primary {
+  background: var(--gradient-primary) !important;
+  border: none !important;
+  transition: transform 0.2s;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24) !important;
+  border: none !important;
+}
+
+.btn-secondary {
+  background: var(--accent-color) !important;
+  border: none !important;
+}
+
+/* Form styling */
+.form-control {
+  border-radius: 8px;
+  border: 2px solid var(--primary-color);
+}
+
+.form-control:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 0.2rem rgba(51, 51, 255, 0.25);
+}
+
+/* List group styling */
+.list-group-item {
+  background: var(--gradient-secondary);
+  border: none;
+  margin-bottom: 5px;
+}
+
+/* Alert styling */
+.alert {
+  border-radius: 8px;
+  border: none;
+}
+
+/* Custom body background */
+body {
+  background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+  min-height: 100vh;
+}

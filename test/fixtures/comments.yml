@@ -1,0 +1,20 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  body: "This is a test comment"
+  user: one
+  interest: one
+  moderation_status: pending
+
+two:
+  body: "Another comment"
+  user: two
+  interest: one
+  moderation_status: approved
+
+three:
+  body: "Flagged comment"
+  user: one
+  interest: two
+  moderation_status: pending
+  flagged: true

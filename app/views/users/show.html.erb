@@ -1,5 +1,22 @@
-<h1>Users#show</h1>
-<p>Find me in app/views/users/show.html.erb</p>
-<%= turbo_frame_tag "user-#{@user.id}-interests" do %>
-  <%= render partial: "user_interests/interest_list", locals: { user: @user } %>
-<% end %>
+<h1>Profil użytkownika: <%= @user.name %></h1>
+<div class="row">
+  <div class="col-md-6">
+    <h2>Moje zainteresowania</h2>
+    <%= turbo_frame_tag "user-#{@user.id}-interests" do %>
+      <%= render partial: "user_interests/interest_list", locals: { user: @user, frame_id: "user-#{@user.id}-interests" } %>
+    <% end %>
+  </div>
+  <div class="col-md-6">
+    <h2>Wszystkie zainteresowania</h2>
+    <ul class="list-group">
+      <% @interests.each do |interest| %>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <%= link_to interest.name, interest_path(interest), data: { turbo: false } %>
+          <%= turbo_frame_tag "interest-#{interest.id}-button" do %>
+            <%= render partial: "user_interests/interest_button", locals: { interest: interest, user: @user, frame_id: "user-#{@user.id}-interests" } %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</div>

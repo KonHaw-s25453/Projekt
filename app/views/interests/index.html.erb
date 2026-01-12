@@ -1,2 +1,17 @@
-<h1>Interests#index</h1>
-<p>Find me in app/views/interests/index.html.erb</p>
+<h1>Wszystkie zainteresowania</h1>
+<% if user_signed_in? %>
+  <%= link_to "Dodaj nowe zainteresowanie", new_interest_path, class: "btn btn-primary mb-3" %>
+<% end %>
+<div class="row">
+  <% @interests.each do |interest| %>
+    <div class="col-md-4 mb-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title"><%= link_to interest.name, interest_path(interest), class: "text-decoration-none" %></h5>
+          <p class="card-text"><%= interest.description %></p>
+          <p class="card-text"><small class="text-muted">Liczba użytkowników: <%= interest.users.count %></small></p>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

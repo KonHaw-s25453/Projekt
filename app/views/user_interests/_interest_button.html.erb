@@ -1,0 +1,7 @@
+<% if user && user.interests.include?(interest) %>
+  <%= button_to "Usuń", destroy_user_interest_path(interest_id: interest.id), method: :delete, class: "btn btn-danger btn-sm", data: { turbo_frame: frame_id } %>
+<% elsif user %>
+  <%= button_to "Dodaj", create_user_interest_path(interest_id: interest.id), method: :post, class: "btn btn-primary btn-sm", data: { turbo_frame: frame_id } %>
+<% else %>
+  <p class="text-muted">Zaloguj się, aby dołączyć do zainteresowania.</p>
+<% end %>
